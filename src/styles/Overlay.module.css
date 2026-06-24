@@ -1,0 +1,525 @@
+.overlayContainer {
+  position: relative;
+  width: 100%;
+  z-index: 2;
+  /* Sits on top of the fixed Canvas */
+  pointer-events: none;
+  /* Let pointer events fall through except on interactive items */
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.interactive {
+  pointer-events: auto;
+  /* Re-enable pointer events for buttons, inputs, scrollable containers */
+}
+
+/* Page 1: Hero Walking Section */
+.heroSection {
+  padding: 4rem 8% 2rem;
+  align-items: flex-start;
+  min-height: 300vh;
+  /* Sets extended scroll height to gate Page 2 transition */
+}
+
+.heroContent {
+  position: sticky;
+  top: 50vh;
+  /* Vertically centered */
+  transform: translateY(-50%);
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cardContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.textCard {
+  height: auto;
+  width: 38vw;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.93);
+  border: none;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.8rem 2.5rem;
+  /* Generous padding for taller cards */
+  box-sizing: border-box;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.middleCard {
+  width: 30vw;
+  max-width: 340px;
+}
+
+.textCard:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.cardHidden {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  pointer-events: none;
+}
+
+.cardVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.cardIndex {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #db2777;
+  margin-right: 1.5rem;
+}
+
+.cardTextWrapper {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.cardTitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.cardDesc {
+  font-size: 0.82rem;
+  /* Enlarged description */
+  color: #475569;
+  /* Dark grey text color */
+  margin-top: 0.25rem;
+}
+
+.badge {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: fit-content;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #c7d2fe;
+}
+
+.heroTitle {
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 2.05;
+  background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroSubtitle {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  font-weight: 300;
+}
+
+.scrollPrompt {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  font-weight: 500;
+  color: #818cf8;
+}
+
+.mouseIcon {
+  width: 24px;
+  height: 40px;
+  border: 2px solid #818cf8;
+  border-radius: 12px;
+  position: relative;
+}
+
+.mouseWheel {
+  width: 4px;
+  height: 8px;
+  background-color: #818cf8;
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollMouse 1.5s infinite ease-in-out;
+}
+
+@keyframes scrollMouse {
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, 15px);
+    opacity: 0;
+  }
+}
+
+/* Page 2: Bicycle Scroll Section */
+.bicycleSection {
+  padding: 3rem 8% 4rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  height: 100vh; /* Exactly one viewport — website ends here */
+  max-height: 100vh;
+  overflow: hidden;
+  background: rgba(5, 6, 15, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(99, 102, 241, 0.2);
+  box-shadow: 0 -25px 50px rgba(0, 0, 0, 0.7);
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 900px) {
+  .bicycleSection {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.bicycleContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  height: 70vh;
+  justify-content: center;
+}
+
+/* Local Canvas sticky positioning */
+.bicycleCanvasContainer {
+  width: 100%;
+  height: 70vh;
+  position: sticky;
+  top: 15vh;
+  /* Keep the bicycle floating on screen as text scrolls */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.focusScrollContainer {
+  height: 60vh;
+  overflow-y: auto;
+  padding: 2vh 0;
+  padding-left: 5%;
+  /* Keep text clear of horizontal boundaries to prevent clipping */
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  /* Add gap between repeating paragraph blocks */
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+}
+
+/* Hide scrollbar for Focus Scroll Container */
+.focusScrollContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.focusScrollContainer {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.focusItem {
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  padding: 1.5rem 0;
+  /* Remove horizontal padding since there is no container background */
+  text-align: left;
+  width: 85%;
+  /* Make paragraph text narrower than container to protect against scale clipping */
+  max-width: 480px;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.focusItemInactive {
+  opacity: 0.18;
+  filter: blur(5px) grayscale(90%);
+  transform: scale(0.85);
+}
+
+.focusItemActive {
+  opacity: 1.0;
+  filter: blur(0px) grayscale(0%);
+  transform: scale(1.05);
+  /* Scaled to 1.05x focused area */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.focusItemActive .focusItemText {
+  color: #ffffff;
+}
+
+.focusItemActive strong {
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+/* Passed items (dim) */
+.focusItemPassed {
+  opacity: 0.45;
+  filter: blur(2px) grayscale(50%);
+  transform: scale(0.95);
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.focusItemPassed .focusItemText {
+  color: #64748b;
+}
+
+.focusItemPassed strong {
+  color: #e2e8f0;
+  /* Stays brightest on passed lines */
+  font-weight: 700;
+}
+
+/* Upcoming items (very dark) */
+.focusItemUpcoming {
+  opacity: 0.12;
+  filter: blur(4px) grayscale(90%);
+  transform: scale(0.9);
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.focusItemUpcoming .focusItemText {
+  color: #334155;
+}
+
+.focusItemUpcoming strong {
+  color: #64748b;
+  /* Stays brightest on upcoming lines */
+  font-weight: 700;
+}
+
+/* INNER CIRCLE bottom text sliding banner styles */
+.innerCircleText {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  text-align: center;
+  padding: 0 2vw;
+  pointer-events: none;
+  will-change: opacity;
+  overflow: hidden;
+  line-height: 0.9;
+  padding-bottom: 2vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.innerCircleLetter {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 100;
+  font-size: clamp(3.5rem, 13vw, 14rem);
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.focusItemText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+  margin: 0;
+  transition: color 0.4s ease;
+}
+
+.focusItemActive .focusItemText {
+  color: #ffffff;
+}
+
+/* Floating Glassmorphic Navbar styles */
+.navbar {
+  position: fixed;
+  /* Global fixed positioning */
+  top: 2rem;
+  right: 4%;
+  /* Anchored to top-right corner */
+  display: flex;
+  gap: 2.5rem;
+  /* Increased gap as requested */
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  /* Removed container styling */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  z-index: 100;
+  box-shadow: none;
+  pointer-events: auto;
+}
+
+.navItem {
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+.navItem:hover {
+  color: #db2777;
+  /* Pink hover color */
+  transform: scale(1.15);
+  background: rgba(219, 39, 119, 0.1);
+  /* Pink glow background */
+  box-shadow: 0 0 15px rgba(219, 39, 119, 0.2);
+}
+
+/* Logo styles in the top-left corner */
+.logoContainer {
+  position: fixed;
+  top: 2.2rem;
+  left: 4%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+.logoMark {
+  color: #ffffff;
+}
+
+.logoTextWrapper {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.65rem;
+  /* Staggered, lowercase, sleek typography matching screenshot */
+  font-weight: 500;
+  line-height: 1.35;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.logoTextWrapper span {
+  display: block;
+}
+
+/* Drawer handle at top-center of Page 2 */
+.drawerHandle {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 5px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.3);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Horizontal scrolling icon marquee */
+.marqueeContainer {
+  position: absolute;
+  bottom: 6em;
+  left: 0;
+  width: 55%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  z-index: 20;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 25s linear infinite;
+}
+
+.marqueeSlide {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  padding-right: 1.8rem;
+  flex-shrink: 0;
+}
+
+.marqueeSlide svg {
+  color: rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.marqueeSlide span {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.3);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
