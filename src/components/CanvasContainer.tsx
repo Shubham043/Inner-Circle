@@ -5,9 +5,10 @@ import { CharacterScene } from './CharacterScene';
 
 interface CanvasContainerProps {
   scrollProgress: number; // Global scroll progress
+  isMobile: boolean;
 }
 
-export const CanvasContainer: React.FC<CanvasContainerProps> = ({ scrollProgress }) => {
+export const CanvasContainer: React.FC<CanvasContainerProps> = ({ scrollProgress, isMobile }) => {
   return (
     <div className="canvas-wrapper">
       <Canvas
@@ -61,13 +62,13 @@ export const CanvasContainer: React.FC<CanvasContainerProps> = ({ scrollProgress
         />
 
         {/* Floor grid / shadows receiver */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.21, 0]} receiveShadow>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, isMobile ? -0.11 : -1.21, 0]} receiveShadow>
           <planeGeometry args={[100, 100]} />
           <shadowMaterial opacity={0.4} />
         </mesh>
 
         {/* Scene 1: Page 1 - Walking Character */}
-        <CharacterScene scrollProgress={scrollProgress} />
+        <CharacterScene scrollProgress={scrollProgress} isMobile={isMobile} />
       </Canvas>
     </div>
   );

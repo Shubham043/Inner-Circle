@@ -137,7 +137,7 @@
 
 .heroTitle {
   font-size: clamp(3rem, 6vw, 5rem);
-  line-height: 2.05;
+  line-height: 1.2;
   background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -212,8 +212,66 @@
 
 @media (max-width: 900px) {
   .bicycleSection {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    gap: 0.5rem;
+    padding: 3.8rem 5% 1.2rem;
+    justify-content: flex-start;
+    box-sizing: border-box;
+  }
+
+  .bicycleCanvasContainer {
+    order: 1; /* Bicycle on top */
+    height: 32vh !important;
+    min-height: 32vh;
+    position: relative;
+    top: 0;
+    width: 100%;
+    margin-bottom: 0rem;
+  }
+
+  .bicycleContent {
+    order: 2; /* Text below */
+    height: 48vh !important;
+    gap: 1rem;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .focusScrollContainer {
+    height: 44vh;
+    padding: 1vh 0;
+    padding-left: 0;
+    width: 100%;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  }
+
+  .focusItem {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  .focusItemText {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .marqueeContainer {
+    order: 3; /* Marquee at bottom */
+    position: relative;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin-top: auto;
+    padding: 0.5rem 0;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
   }
 }
 
@@ -241,6 +299,7 @@
 .focusScrollContainer {
   height: 60vh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* Momentum scrolling for touch devices */
   padding: 2vh 0;
   padding-left: 5%;
   /* Keep text clear of horizontal boundaries to prevent clipping */
@@ -521,5 +580,70 @@
 
   100% {
     transform: translateX(-50%);
+  }
+}
+
+/* Responsive adjustments for mobile and tablets */
+@media (max-width: 768px) {
+  /* Navbar and Logo Adjustments */
+  .logoTextWrapper {
+    display: none; /* Hide tagline text to prevent overlapping with navbar */
+  }
+  
+  .navbar {
+    top: 1.5rem;
+    right: 3%;
+    gap: 1rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  /* Hero Content Layout */
+  .heroSection {
+    padding: 6rem 5% 4rem;
+    align-items: center;
+    min-height: 250vh; /* Slightly reduced scroll height for mobile */
+  }
+  
+  .heroContent {
+    position: relative;
+    top: auto;
+    transform: none;
+    margin-top: 30vh; /* Pushes cards below the centered character in upper viewport */
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+    text-align: center;
+    padding: 0 1rem;
+    box-sizing: border-box;
+  }
+
+  .badge {
+    margin: 0 auto;
+  }
+
+  .heroTitle {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+
+  .heroSubtitle {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Cards Stacked Full Width */
+  .cardContainer {
+    width: 100%;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .textCard, .middleCard {
+    width: 100% !important;
+    max-width: 480px !important;
+    padding: 1.4rem 1.8rem;
+    border-radius: 16px;
   }
 }

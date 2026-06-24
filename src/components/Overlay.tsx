@@ -7,6 +7,7 @@ interface OverlayProps {
   scrollProgress: number;
   onBicycleScroll: (scrollTop: number) => void;
   bicycleScrollProgress: number;
+  isMobile: boolean;
 }
 
 const PARAGRAPHS = [
@@ -46,7 +47,7 @@ const PARAGRAPHS = [
 const INFINITE_PARAGRAPHS = [...PARAGRAPHS, ...PARAGRAPHS, ...PARAGRAPHS];
 const N = PARAGRAPHS.length;
 
-export const Overlay: React.FC<OverlayProps> = ({ scrollProgress, onBicycleScroll, bicycleScrollProgress }) => {
+export const Overlay: React.FC<OverlayProps> = ({ scrollProgress, onBicycleScroll, bicycleScrollProgress, isMobile }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(N); // Start in the middle block
 
@@ -201,6 +202,10 @@ export const Overlay: React.FC<OverlayProps> = ({ scrollProgress, onBicycleScrol
       {/* Page 1: Walking Character Section */}
       <section className={`${styles.section} ${styles.heroSection}`}>
         <div className={styles.heroContent}>
+          <div className={styles.badge}>Elite Syndicate</div>
+          <h1 className={styles.heroTitle}>Inner Circle</h1>
+          <p className={styles.heroSubtitle}>Automated execution for digital creators.</p>
+          
           {/* Three hoverable fully rounded cards with staggered entrance */}
           <div className={`${styles.cardContainer} ${styles.interactive}`}>
             <div 
@@ -274,7 +279,7 @@ export const Overlay: React.FC<OverlayProps> = ({ scrollProgress, onBicycleScrol
             <spotLight position={[-3, 5, 2]} angle={0.4} penumbra={1} intensity={1.5} color="#6366f1" />
             <pointLight position={[0, -2, 2]} intensity={0.8} color="#a855f7" />
             
-            <BicycleScene scrollProgress={scrollProgress} bicycleScrollTop={bicycleScrollProgress} />
+            <BicycleScene scrollProgress={scrollProgress} bicycleScrollTop={bicycleScrollProgress} isMobile={isMobile} />
           </Canvas>
         </div>
 

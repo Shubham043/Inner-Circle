@@ -6,9 +6,10 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 interface BicycleSceneProps {
   scrollProgress: number; // Global scroll progress (0 on Page 1, 1 on Page 2, etc.)
   bicycleScrollTop: number; // Scroll position of the left overlay text container
+  isMobile?: boolean;
 }
 
-export const BicycleScene: React.FC<BicycleSceneProps> = ({ scrollProgress: _scrollProgress, bicycleScrollTop }) => {
+export const BicycleScene: React.FC<BicycleSceneProps> = ({ scrollProgress: _scrollProgress, bicycleScrollTop, isMobile }) => {
   const bicycleGroupRef = useRef<THREE.Group>(null);
   const frontWheelRef = useRef<THREE.Group>(null);
   const backWheelRef = useRef<THREE.Group>(null);
@@ -50,11 +51,14 @@ export const BicycleScene: React.FC<BicycleSceneProps> = ({ scrollProgress: _scr
     );
   }, []);
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (bicycleGroupRef.current) {
-      // Keep bicycle centered in its local Canvas
-      bicycleGroupRef.current.scale.setScalar(0.9);
-      bicycleGroupRef.current.position.y = -0.5;
+      const mobileActive = isMobile || state.size.width < 768;
+      const targetScale = mobileActive ? 0.8 : 0.9;
+      const targetY = mobileActive ? 0.15 : -0.5;
+      
+      bicycleGroupRef.current.scale.setScalar(targetScale);
+      bicycleGroupRef.current.position.y = targetY;
       bicycleGroupRef.current.position.x = 0;
     }
 
@@ -79,9 +83,11 @@ export const BicycleScene: React.FC<BicycleSceneProps> = ({ scrollProgress: _scr
     }
   });
 
+  const initialY = isMobile ? 0.15 : -0.5;
+
   if (gltf) {
     return (
-      <group ref={bicycleGroupRef} position={[0, -0.5, 0]} rotation={[0, -Math.PI / 6, 0]}>
+      <group ref={bicycleGroupRef} position={[0, initialY, 0]} rotation={[0, -Math.PI / 6, 0]}>
         <primitive object={gltf.scene} />
       </group>
     );
@@ -89,7 +95,7 @@ export const BicycleScene: React.FC<BicycleSceneProps> = ({ scrollProgress: _scr
 
   // Premium Procedural 3D Bicycle Fallback Component
   return (
-    <group ref={bicycleGroupRef} position={[0, -0.5, 0]} rotation={[0, -Math.PI / 5, 0]}>
+    <group ref={bicycleGroupRef} position={[0, initialY, 0]} rotation={[0, -Math.PI / 5, 0]}>
       {/* Platform/Base */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.6, 0]} receiveShadow>
         <ringGeometry args={[0, 1.8, 32]} />

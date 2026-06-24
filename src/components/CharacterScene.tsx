@@ -5,9 +5,10 @@ import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
 
 interface CharacterSceneProps {
   scrollProgress: number; // Global scroll progress (0 on Page 1, 1+ on Page 2)
+  isMobile: boolean;
 }
 
-export const CharacterScene: React.FC<CharacterSceneProps> = ({ scrollProgress }) => {
+export const CharacterScene: React.FC<CharacterSceneProps> = ({ scrollProgress, isMobile }) => {
   const modelRef = useRef<THREE.Group>(null);
   const leftLegRef = useRef<THREE.Group>(null);
   const rightLegRef = useRef<THREE.Group>(null);
@@ -126,13 +127,14 @@ export const CharacterScene: React.FC<CharacterSceneProps> = ({ scrollProgress }
     const targetPointWeight = scrollProgress >= 1.0 ? 1 : 0;
     pointWeightRef.current = THREE.MathUtils.lerp(pointWeightRef.current, targetPointWeight, delta * 8);
 
-    // Apply dynamic 80% viewport height scaling (taller character)
+    // Apply dynamic 80% viewport height scaling (taller character, scaled down on mobile)
     const viewportHeight = state.viewport.height;
-    const baseScale = fbxModel ? 1.0 : (viewportHeight * 0.8) / 1.8;
+    const scaleMultiplier = isMobile ? 0.6 : 1.0;
+    const baseScale = (fbxModel ? 1.0 : (viewportHeight * 0.8) / 1.8) * scaleMultiplier;
 
     if (fbxModel) {
       // Scale standard Mixamo FBX to 80% of viewport height using detected model height
-      fbxModel.scale.setScalar((viewportHeight * 0.8) / modelHeightRef.current);
+      fbxModel.scale.setScalar(((viewportHeight * 0.8) / modelHeightRef.current) * scaleMultiplier);
     }
 
     // Determine target rotation:
@@ -147,7 +149,7 @@ export const CharacterScene: React.FC<CharacterSceneProps> = ({ scrollProgress }
     }
     
     // Reposition character horizontally, relative to viewport width to reach the right end cleanly
-    const targetPositionX = walkProgress * (state.viewport.width * 0.38);
+    const targetPositionX = isMobile ? 0 : walkProgress * (state.viewport.width * 0.38);
     
     if (modelRef.current) {
       // Smoothly rotate the character
@@ -155,14 +157,16 @@ export const CharacterScene: React.FC<CharacterSceneProps> = ({ scrollProgress }
       // Smoothly reposition the character
       modelRef.current.position.x = THREE.MathUtils.lerp(modelRef.current.position.x, targetPositionX, delta * 6);
 
+      const basePosY = isMobile ? -0.1 : -1.2;
+
       // Page Transition: Fade out / scale down character scene as we scroll to Page 2 (starts after scrollProgress > 3.0)
       if (scrollProgress > 3.0) {
         const fadeScale = Math.max(0, 1 - (scrollProgress - 3.0) * 2);
         modelRef.current.scale.setScalar(baseScale * fadeScale);
-        modelRef.current.position.y = -1.2 - (scrollProgress - 3.0) * 2; // Sink down
+        modelRef.current.position.y = basePosY - (scrollProgress - 3.0) * 2; // Sink down
       } else {
         modelRef.current.scale.setScalar(baseScale);
-        modelRef.current.position.y = -1.2;
+        modelRef.current.position.y = basePosY;
       }
     }
 
@@ -247,7 +251,7 @@ export const CharacterScene: React.FC<CharacterSceneProps> = ({ scrollProgress }
 
   if (fbxModel) {
     return (
-      <group ref={modelRef} position={[0, -1.2, 0]} castShadow receiveShadow>
+      <group ref={modelRef} position={[0, isMobile ? -0.1 : -1.2, 0]} castShadow receiveShadow>
         <primitive object={fbxModel} />
       </group>
     );
@@ -255,7 +259,7 @@ export const CharacterScene: React.FC<CharacterSceneProps> = ({ scrollProgress }
 
   // Beautiful Procedural Cyberpunk Robot Model Fallback
   return (
-    <group ref={modelRef} position={[0, -1.2, 0]}>
+    <group ref={modelRef} position={[0, isMobile ? -0.1 : -1.2, 0]}>
       {/* Platform/Base with glowing circular edge */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
         <ringGeometry args={[0, 1.2, 32]} />

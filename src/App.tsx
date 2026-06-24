@@ -7,8 +7,22 @@ import './App.css';
 function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [bicycleScrollTop, setBicycleScrollTop] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
-  // Performance-optimized scroll listener utilizing requestAnimationFrame
+  // Performance-optimized resize and scroll listeners
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    window.addEventListener('resize', handleResize, { passive: true });
+    handleResize(); // Run once on mount
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
   useEffect(() => {
     let ticking = false;
 
@@ -42,6 +56,7 @@ function App() {
       {/* R3F Canvas Container in fixed background position */}
       <CanvasContainer 
         scrollProgress={scrollProgress} 
+        isMobile={isMobile}
       />
 
       {/* HTML Layout Overlay on top of canvas */}
@@ -49,6 +64,7 @@ function App() {
         scrollProgress={scrollProgress}
         onBicycleScroll={setBicycleScrollTop}
         bicycleScrollProgress={bicycleScrollTop}
+        isMobile={isMobile}
       />
     </div>
   );
