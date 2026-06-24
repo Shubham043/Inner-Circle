@@ -14,7 +14,7 @@ function App() {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
     };
-    
+
     window.addEventListener('resize', handleResize, { passive: true });
     handleResize(); // Run once on mount
 
@@ -54,8 +54,8 @@ function App() {
       <LoadingScreen />
 
       {/* R3F Canvas Container in fixed background position */}
-      <CanvasContainer 
-        scrollProgress={scrollProgress} 
+      <CanvasContainer
+        scrollProgress={scrollProgress}
         isMobile={isMobile}
       />
 
