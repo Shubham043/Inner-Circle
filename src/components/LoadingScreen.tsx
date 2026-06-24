@@ -60,7 +60,7 @@ export const LoadingScreen: React.FC = () => {
             textAlign: 'center',
           }}
         >
-          Entering Odyssey
+          Entering Inner Circle
         </h2>
         
         {/* Loading Progress Bar Container */}
